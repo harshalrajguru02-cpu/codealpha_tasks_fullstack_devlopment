@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>MY Store</title>
+    </head>
+        <h1>Product<h2 align="right"><a href="{% url 'order_history' %}">My Orders</a></h2> </h1>
+
+        {% for product in products %}
+
+        <h3>
+            <a href="{% url 'product_detail' product.id %}">
+                {{product.name}}
+            </a>
+        </h3>
+        <hr>
+        {% endfor %}
+    </body>
+</html>

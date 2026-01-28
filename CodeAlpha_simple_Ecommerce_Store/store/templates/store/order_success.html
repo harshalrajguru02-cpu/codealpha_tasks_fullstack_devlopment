@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Order Success</title>
+    </head>
+    <body>
+        <h2>Order Payment Successfully!🎉</h2>
+        <p>Order ID :{{ order_id }}</p>
+        <p>Total Paid : ₹{{ order.total_price }}</p>
+        <p>Status Paid ✅</p>
+        <a href="{% url 'home' %}">Continue Shopping</a>
+    </body>
+</html>

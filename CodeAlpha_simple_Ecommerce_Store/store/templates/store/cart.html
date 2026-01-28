@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Cart</title>
+    </head>
+    <body>
+        <h1> Your Cart</h1>
+        {% for item in items %}
+        <p>
+            {{ item.product.name}}-
+            ₹{{ item.product.price }}*{{ item.quantity }}
+            <a href="{% url 'remove_from_cart' item.id %}"><button>Remove</button></a>
+        </p>
+        {% empty %}
+        <p> Cart is empty</p>
+        {% endfor %}
+        <h3>Total : ₹{{ total }}</h3>
+        <a href="{% url 'home' %}">Continue Shopping</a>
+        <a href="{% url 'place_order' %}"><button>place Order</button></a>
+        
+        {% for item in cart_items %}
+        <p>
+            {{ item.product.name }}-
+            ₹{{ item.product.price }} * {{ item.quantity }}
+            <a href="{% url 'update_cart' item.id 'minus' %}">➖</a>
+            <a href="{% url 'update_cart' item.id 'plus' %}">➕</a>
+        </p>
+        {% endfor %}
+    </body>
+</html>
