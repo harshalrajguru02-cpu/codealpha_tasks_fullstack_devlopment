@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Social Media</title>
+    </head>
+    <body>
+        <h2>feed</h2>
+        {% for post in posts %}
+        <div style="border:1px solid black; padding:10px; margin:10px">
+            <b>{{ post.user.username }}</b>
+            <p>{{ post.content }}</p>
+
+            <a href="{% url 'like' post.id %}">
+                ❤({{ post.likes.count }})
+            </a>
+        </div>
+        {% endfor %}
+    </body>
+</html>
